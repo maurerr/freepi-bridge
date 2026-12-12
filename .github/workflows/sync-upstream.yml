@@ -21,6 +21,16 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+
+      - name: Verify sync token
+        env:
+          UPSTREAM_SYNC_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+        run: |
+          if [ -z "$UPSTREAM_SYNC_TOKEN" ]; then
+            echo "::error::Create the UPSTREAM_SYNC_TOKEN repository secret with Contents: write and Workflows: write permissions."
+            exit 1
+          fi
 
       - name: Configure Git identity
         run: |
